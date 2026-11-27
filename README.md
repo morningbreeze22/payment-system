@@ -23,7 +23,7 @@ This repository contains the implementation baseline and supporting design mater
 
 ## Architecture review prompts
 
-- [`architecture-review-prompts/`](architecture-review-prompts/) — reusable English prompts for correctness, concurrency, recovery, testing, modularity, quality tradeoffs, and Axiomatic Design; includes a recommended execution order. These are review aids, not normative requirements or completed review results.
+- [`architecture-review-prompts/`](architecture-review-prompts/) — project-agnostic English prompts for correctness, concurrency, recovery, testing, modularity, quality tradeoffs, and Axiomatic Design; includes a bounded review-fix loop and method-selection guidance. This repository hosts the prompt library; it is not the implicit review target. These are review aids, not normative requirements or completed review results.
 
 ## Review provenance
 

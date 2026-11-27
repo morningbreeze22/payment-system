@@ -7,7 +7,7 @@ Evaluate the modularity of [scope] using Parnas's information-hiding principle.
 
 For each major module, identify the design decision it hides and the knowledge its callers must possess.
 
-Select three realistic change scenarios grounded in requirements or project history. Trace which modules would need to change and explain why. For payment software, possible scenarios include changing provider integration, retry policy, or approval rules, but use them only if relevant to the selected baseline.
+Select three realistic change scenarios grounded in requirements or project history. Trace which modules would need to change and explain why. Possible scenarios include changing an external integration, persistence format, or business policy; use only scenarios grounded in the target project.
 
 Identify leaked implementation decisions, duplicated business knowledge, and abstractions that add indirection without isolating a meaningful change. Distinguish necessary coordination from accidental coupling. A call dependency or multiple changed files alone is not evidence of poor modularity.
 
@@ -19,9 +19,9 @@ Output a module/hidden-decision table, change-impact traces, and evidence-backed
 
 COMMON REVIEW CONSTRAINTS
 
-Review only; do not modify production code. A test-implementation mode, when explicitly selected for the testing prompt, permits test changes only.
+When used standalone, default to review-only: do not modify production code. The testing prompt may explicitly permit test changes. When the user invokes the review-fix loop, these constraints govern evidence and scope while the loop governs phase-specific edit permissions: review is read-only, fix permits scoped production changes, and validation permits focused test changes. Do not ask again for routine edits already authorized by the selected mode.
 
-Establish the repository, revision, workflow, implementation paths, and authoritative requirements/design track before reviewing. Read the repository README and applicable instructions. Distinguish documented requirements, implemented behavior, proposals, and inferred assumptions. Do not combine conflicting design tracks. If the target track is ambiguous, ask only for that missing choice while continuing independent discovery.
+Establish the target project, revision, workflow, implementation paths, and authoritative requirements before reviewing. Read the target project README and applicable instructions. The location of this prompt library does not determine the target project or requirements. Distinguish documented requirements, implemented behavior, proposals, and inferred assumptions. Do not combine conflicting versions. Resolve scope from the user request and available project evidence; ask only when a missing decision materially blocks the analysis or changes intended behavior, while continuing independent work.
 
 If implementation code or configuration is unavailable, label the result a design-level review and cite document sections instead of inventing code evidence. Do not infer that production behavior matches a proof/demo implementation. Record unavailable evidence and the limits it imposes.
 
@@ -34,7 +34,7 @@ For every confirmed defect, give the violated requirement/property, exact file a
 
 Do not report a missing pattern or abstraction as a defect. Do not invent requirements, broaden supported operating conditions, or recommend speculative infrastructure. Rank severity by demonstrated impact and reachability. Deduplicate by root cause, including findings already supplied from earlier reviews.
 
-If no actionable defect is found within scope, say so and state the coverage limits. Do not equate absence of findings with proof of correctness. Stop after the scoped analysis; revisit closed findings only when new code, evidence, or assumptions invalidate their disposition.
+If no actionable defect is found within scope, say so and state the coverage limits. Do not equate absence of findings with proof of correctness. For standalone review, stop after the scoped analysis. For review-fix mode, follow the loop termination rules. Revisit closed findings only when new code, evidence, or assumptions invalidate their disposition.
 ```
 
 ## Basis
