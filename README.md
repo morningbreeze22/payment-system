@@ -21,6 +21,10 @@ This repository contains the implementation baseline and supporting design mater
 - [`docs/superpowers/specs/`](docs/superpowers/specs/) — session design specs.
 - [`event-model-design/03-legacy-migration-and-delta-approval.md`](event-model-design/03-legacy-migration-and-delta-approval.md) — proposed extension for the implemented event model: lazy legacy-data migration, current-delta approval, refresh/re-entry, and event/witness integration.
 
+## Architecture review prompts
+
+- [`architecture-review-prompts/`](architecture-review-prompts/) — reusable English prompts for correctness, concurrency, recovery, testing, modularity, quality tradeoffs, and Axiomatic Design; includes a recommended execution order. These are review aids, not normative requirements or completed review results.
+
 ## Review provenance
 
 The annotated requirement (`requirment-v4-annotated.md`) and the `design-review-v1…v14` round documents are **maintained locally by the design owner and intentionally excluded from this repository** (see `.gitignore`); they are available on request. The baseline's Status header in `requirment-v4.md` summarizes what those rounds hardened.
