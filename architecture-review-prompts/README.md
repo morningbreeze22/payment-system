@@ -1,21 +1,21 @@
-# Architecture review prompts / 架构审查提示词
+# Architecture review prompts
 
-面向任意软件项目的可复用英文 prompt。本目录只是提示词库，存放位置不决定审查对象，也不引入宿主仓库的需求或设计限制。每种方法一个文件；方法 prompt 内置通用约束，可以独立复制。理论出处位于各文件末尾；这些提示词是实践改写，不是官方原文或经过验证的自动审计方法。
+Reusable English prompts for any software project. This directory is a prompt library: its location does not determine the review target or impose the host repository's requirements or design constraints. Each method has its own file with embedded common constraints for standalone use. Sources appear at the end of each method file. These prompts are practical adaptations, not official quotations or validated automated audit methods.
 
-## 推荐入口：Review → Fix 循环
+## Entry point: the review-fix loop
 
-复制 [08-review-fix-loop.md](08-review-fix-loop.md) 中的完整 prompt，提供目标项目、范围和可选审查方法即可。若当前工作项目明确，可以直接使用；目标有歧义时才需要补充。
+Copy the complete prompt from [08-review-fix-loop.md](08-review-fix-loop.md) and provide the target project, scope, and optional review methods. The current working project can be used when unambiguous; clarification is needed only when the target is unclear.
 
-循环是 **确定基线 → 审查并验证发现 → 最小修复 → 测试 → 定向复查 → 结束或下一批**。08 可以独立使用，也能读取同目录的方法 prompt；它决定各阶段是否允许修改，01–07 提供分析视角。
+The loop is **establish a baseline → review and validate findings → apply minimal fixes → test → re-review affected behavior → finish or start another batch**. File 08 works independently or with the companion method prompts. It controls edit permissions for each phase; files 01–07 supply analytical perspectives.
 
-- 调用 review-fix 就授权执行范围内的常规代码和测试修复，无需逐项确认；仅保存或讨论 prompt 不代表授权对其他项目执行它。
-- 仅自动修复有证据的确认缺陷；条件性风险、可选改善分开报告，不自动变成重构任务。
-- 默认最多 3 个修复批次，同一根因最多 2 次失败修复尝试；可由用户调整。达到上限要报告未完成，不能宣称通过，也不能换个名字重置计数。
-- 修复后复查受影响路径。选定范围的审查完成、确认缺陷解决、相关验证通过且没有新缺陷时结束。
-- 缺少验证环境或产品决策时明确报告 blocked/unverified；继续可独立完成的工作。
-- 不自动部署、推送或执行破坏性操作；已有的额外用户授权继续有效。
+- Invoking review-fix authorizes routine in-scope code and test fixes without per-fix confirmation. Merely storing or discussing the prompt does not authorize running it against another project.
+- Automatically fix only confirmed defects supported by evidence. Report conditional risks and optional improvements separately; do not automatically turn them into refactoring tasks.
+- Default limits are 3 fix batches and 2 unsuccessful fix attempts for the same root cause, adjustable by the user. Reaching a limit means reporting incomplete work, not declaring success or resetting the counter by renaming a finding.
+- Re-review affected paths after fixes. Finish when the selected review scope is covered, confirmed defects are resolved, relevant validation passes, and no further actionable defects are found.
+- Report blocked or unverified work explicitly when validation infrastructure or a product decision is missing; continue independent work where possible.
+- Do not automatically deploy, push, or perform destructive operations. Any separate user authorization remains applicable.
 
-示例调用：
+Example invocation:
 
 ```text
 Use the review-fix loop in 08-review-fix-loop.md for /path/to/target-project.
@@ -24,30 +24,30 @@ Select the relevant review lenses and apply minimal fixes for confirmed defects.
 Use the default loop budget and report verification results and remaining gaps.
 ```
 
-## 方法文件与推荐顺序
+## Method files and recommended order
 
-| 文件 | 用途 |
+| File | Purpose |
 | --- | --- |
-| [00 通用约束](00-common-review-constraints.md) | 证据、范围、发现分类和模式规则；已嵌入 01–07，无需单独执行 |
-| [01 不变量与 Safety/Liveness](01-invariants-safety-liveness.md) | 非法状态、业务不变量、无法继续推进的流程 |
-| [02 并发与一致性](02-concurrency-consistency.md) | 并发交错、重复副作用、原子性边界 |
-| [03 故障传播与过载](03-failure-propagation-overload.md) | 超时、重试放大、资源耗尽、故障恢复 |
-| [04 属性/蜕变测试](04-property-metamorphic-tests.md) | 从独立业务性质与反例导出测试 |
-| [05 Parnas 信息隐藏](05-parnas-information-hiding.md) | 用实际变化检验模块边界与抽象价值 |
-| [06 ATAM 架构权衡](06-atam-quality-tradeoffs.md) | 质量场景、目标、测量与改动代价 |
-| [07 公理设计 FR–DP](07-axiomatic-design-fr-dp.md) | 对特定子系统分析需求与设计参数的影响关系 |
-| [08 Review-fix loop](08-review-fix-loop.md) | 编排审查、修复、验证和有限迭代 |
+| [00 Common constraints](00-common-review-constraints.md) | Evidence, scope, finding classification, and execution modes; already embedded in 01–07, so no separate execution is needed |
+| [01 Invariants and safety/liveness](01-invariants-safety-liveness.md) | Invalid states, business invariants, and workflows that cannot make progress |
+| [02 Concurrency and consistency](02-concurrency-consistency.md) | Concurrent interleavings, duplicate effects, and atomicity boundaries |
+| [03 Failure propagation and overload](03-failure-propagation-overload.md) | Timeouts, retry amplification, resource exhaustion, and recovery |
+| [04 Property-based and metamorphic tests](04-property-metamorphic-tests.md) | Tests derived from independent business properties and counterexamples |
+| [05 Parnas information hiding](05-parnas-information-hiding.md) | Module boundaries and abstraction value assessed through realistic changes |
+| [06 ATAM quality tradeoffs](06-atam-quality-tradeoffs.md) | Quality scenarios, targets, measurements, and costs of changes |
+| [07 Axiomatic Design FR–DP](07-axiomatic-design-fr-dp.md) | Relationships between functional requirements and design parameters in a specific subsystem |
+| [08 Review-fix loop](08-review-fix-loop.md) | Coordination of review, fixes, validation, and bounded iteration |
 
-对于有状态、并发或异步服务，推荐先 **01 → 02 → 03**，在修复时使用 04 的验证方法；05、06 按实际问题选用，07 可选。对于纯计算模块可优先 01 + 04，对于模块边界问题可先 05，质量目标不明确时可先 06。编号便于索引，不是要求所有项目执行全部步骤，也不是让 08 等其他文件跑完才执行。
+For stateful, concurrent, or asynchronous services, start with **01 → 02 → 03**, using 04 for verification during fixes. Select 05 and 06 as needed; 07 is optional. For a computation module, prioritize 01 + 04; for module boundary concerns, start with 05; for unclear quality goals, start with 06. Numbers are for navigation, not a requirement to run every method or to wait until the other files have been executed before using 08.
 
-## 范围与模式
+## Scope and execution modes
 
-目标项目的需求、实现、配置和实际部署约束才是依据。指定目标 revision、工作流或模块；只有设计文档时做设计级分析，只有 demo 时不能推断生产行为。无法确定的要求明确标注，不从提示词示例推导新需求。
+Use the target project's requirements, implementation, configuration, and supported deployment constraints as evidence. Identify the target revision and workflow or module. With only design documents, perform design-level analysis; demo code does not establish production behavior. Label uncertain requirements rather than deriving new requirements from prompt examples.
 
-单独使用 01–03、05–07 默认只读。04 单独使用默认 design-only，可显式选择 implement-and-run-tests。调用 08 时：审查阶段只读，修复阶段允许修改范围内的生产代码，验证阶段允许编写/运行针对性测试；各方法的独立使用默认值不阻止循环已授权的修复。
+Files 01–03 and 05–07 default to read-only when used standalone. File 04 defaults to design-only, with an explicit implement-and-run-tests option. Under 08, review phases are read-only, the fix phase permits in-scope production changes, and validation permits focused test implementation and execution. Standalone defaults do not prohibit fixes authorized by the loop.
 
-循环不要求额外 agent 或额外流程文档。同一个 agent 可以执行全部阶段，保留简短发现记录即可；需要跨会话衔接时再保存报告。按根因去重，保留已关闭结论及证据，不重复无限全量 review。
+The loop does not require additional agents or process documents. One agent can perform every phase and maintain a compact finding ledger; save a report when continuity across sessions requires it. Deduplicate by root cause, preserve closed findings and their evidence, and avoid endless whole-project reviews.
 
-## 建议结果格式
+## Suggested report format
 
-目标版本与范围、采用方法与覆盖范围、确认缺陷/条件性风险/可选改进、修改、实际验证结果、未解决事项、迭代次数和停止原因。确认缺陷需有具体触发轨迹或变化场景、违反的要求、文件/行号或文档章节、可观察后果及最小修复。测试未运行不能记为通过，未覆盖范围不能记为已审查。
+Include the target revision and scope, selected methods and coverage, confirmed defects/conditional risks/optional improvements, changes, actual validation results, unresolved items, iteration counts, and stop reason. Confirmed defects require a concrete execution trace or change scenario, the violated requirement, file/line or document-section references, observable consequences, and a minimal correction. Unexecuted tests are not passing tests; uncovered scope is not reviewed scope.

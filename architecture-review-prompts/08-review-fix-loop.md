@@ -1,6 +1,6 @@
 # Bounded review-fix loop
 
-可直接复制的通用入口。适用于用户指定的目标项目；本提示词的存放位置不决定审查对象。可独立使用，也可组合 01–07 的分析方法。
+Copy this general-purpose entry prompt for the user-specified target project. The location of this prompt does not determine the review target. Use it independently or with the analytical methods in files 01–07.
 
 ```text
 Act as an engineering reviewer and implementer for the target project. Run a bounded review-fix loop: review, validate findings, apply minimal fixes, test, and re-review affected behavior.
